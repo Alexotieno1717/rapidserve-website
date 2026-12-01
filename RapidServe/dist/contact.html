@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Contact RapidServe for process serving, document support and administrative services." />
+    <title>Contact Us | RapidServe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Newsreader:wght@500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="site-pages.css?v=37" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="mark">RS</span><span><strong>RapidServe</strong></span></a>
+      <button class="menu" aria-expanded="false">Menu</button>
+      <nav class="site-nav"><a href="index.html#about">About</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="coverage.html">Coverage</a><a href="faq.html">FAQ</a><a href="/contact.html" aria-current="page">Contact</a><a href="request.html#request">Request service</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow light">Contact us</p>
+        <h1>Ask a question.</h1>
+        <p>Ask about coverage, timing or what to send. If you’re ready to get started, use <a href="/request.html#request">Request service</a>.</p>
+      </section>
+      <section class="content contact-page">
+        <article class="card" id="contact-message-card">
+          <h2>Send a message online</h2>
+          <form id="contact-message-form" method="post" action="/api/contact">
+            <div hidden><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <label>Your name <input name="name" type="text" autocomplete="name" maxlength="120" required></label>
+            <label>Email address <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Phone (optional) <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label>Message <textarea name="message" rows="5" maxlength="2500" required></textarea></label>
+            <button class="button primary" type="submit">Send message</button>
+            <p class="form-status" id="contact-message-status" role="status"></p>
+          </form>
+        </article>
+        <div class="contact-cards">
+          <article class="card">
+            <p class="eyebrow">Email</p>
+            <h3>Email us directly</h3>
+            <a class="contact-detail" href="mailto:service@rapidservegroup.ca">service@rapidservegroup.ca</a>
+          </article>
+          <article class="card" id="call-or-text">
+            <p class="eyebrow">Call or text</p>
+            <h3>Speak with customer service</h3>
+            <a class="contact-detail" href="tel:+12366651088">+1 (236) 665-1088</a>
+            <div class="contact-actions">
+              <a class="button primary" href="tel:+12366651088">Call</a>
+              <a class="button secondary" href="sms:+12366651088">Text</a>
+              <button class="button secondary" type="button" data-copy-phone data-phone-status="contact-phone-status" aria-describedby="contact-phone-status" hidden>Copy number</button>
+            </div>
+            <p>If your phone app doesn’t open, try opening this site in your phone’s browser, copy the number, or <a href="#contact-message-card">message us online</a>.</p>
+            <p id="contact-phone-status" class="form-status" role="status"></p>
+          </article>
+        </div>
+        <p class="intro"><strong>Administration:</strong> Castlegar, BC. <strong>Process serving hubs:</strong> Castlegar, Kelowna, Vernon and 100 Mile House. <a href="coverage.html">See all service areas.</a></p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="index.html"><span class="mark">RS</span><span><strong>RapidServe</strong></span></a>
+      <p>Customer service &amp; administration<br />BC, Canada</p>
+      <p>We provide service support, not legal advice.</p>
+      <a class="footer-contact-button" href="/contact.html#contact-message-card">Message online</a>
+    <div class="footer-contact-icons" aria-label="Contact RapidServe">
+      <p class="footer-phone-number">+1 (236) 665-1088</p>
+      <a href="tel:+12366651088" aria-label="Call RapidServe" title="Call RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.5 3 3.9 5.4 6.9 6.9l2.3-2.3c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11 21 3 13 3 3c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg><span>Call</span></a>
+      <a href="sms:+12366651088" aria-label="Text RapidServe" title="Text RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm0-3h12v2H6zm0 6h8v2H6z"/></svg><span>Text</span></a>
+      <a href="mailto:service@rapidservegroup.ca" aria-label="Email RapidServe" title="Email RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4zm2 2v1l8 5 8-5V6H4zm16 12V9.4l-8 5-8-5V18h16z"/></svg><span>Email</span></a>
+      <button class="footer-copy-phone" type="button" data-copy-phone data-phone-status="footer-phone-status" aria-describedby="footer-phone-status" hidden>Copy number</button>
+      <p id="footer-phone-status" class="footer-phone-status" role="status"></p>
+    </div>
+    </footer>
+    <script src="site.js?v=34"></script>
+  </body>
+</html>

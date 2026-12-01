@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pricing | RapidServe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Newsreader:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-pages.css?v=37">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="mark">RS</span><span><strong>RapidServe</strong></span></a>
+      <button class="menu" aria-expanded="false">Menu</button>
+      <nav class="site-nav"><a href="index.html#about">About</a><a href="services.html">Services</a><a href="pricing.html" aria-current="page">Pricing</a><a href="coverage.html">Coverage</a><a href="faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="request.html#request">Request service</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow light">Transparent pricing</p>
+        <h1>Price List.</h1>
+        <p>See process-serving rates below, or request a quote for courthouse filing, courier work, or administrative and document support.</p>
+        <p><a href="#process-serving-pricing">Process serving</a> · <a href="#other-service-pricing">Other services</a></p>
+      </section>
+      <section class="content pricing-section" id="process-serving-pricing" aria-labelledby="process-serving-pricing-title">
+        <h2 id="process-serving-pricing-title">Process serving</h2>
+        <p>These rates apply to process serving and its add-ons. We’ll confirm the final price after reviewing your instructions and the service address. Prices are in Canadian dollars and exclude applicable taxes.</p>
+        <table class="price-table">
+          <thead><tr><th scope="col">Process-serving item</th><th scope="col">Rate</th></tr></thead>
+          <tbody>
+            <tr><td>First attempt · One attendance with up to 20 minutes onsite, including reasonable inquiries with neighbours or building staff where appropriate</td><td>$68 + mileage</td></tr>
+            <tr><td>Rush · First attempt targeted within 24 hours</td><td>+$35</td></tr>
+            <tr><td>Urgent · First attempt targeted within 2–6 hours</td><td>+$50</td></tr>
+            <tr><td>Additional attempt</td><td>+$30 + mileage</td></tr>
+            <tr><td>Additional recipient at same address</td><td>+$30</td></tr>
+            <tr><td>Mileage from the assigned service hub</td><td>$0.98/km round trip per attempt</td></tr>
+            <tr><td>Complete AOS or COS service · Preparation, commissioning and completed proof of successful service</td><td>$35</td></tr>
+            <tr><td>Complete AOA service · Preparation, commissioning and completed proof of attempted service</td><td>$45</td></tr>
+            <tr><td>Black-and-white printing</td><td>$0.35/page</td></tr>
+            <tr><td>Colour printing</td><td>$1/page</td></tr>
+          </tbody>
+        </table>
+        <p class="fineprint">The base fee covers one attempt. We offer up to three attempts per assignment unless otherwise arranged. Each additional attempt must be authorized in advance and costs $30 plus mileage.</p>
+        <p class="fineprint">Rush and urgent timing is subject to availability. We’ll confirm the first-attempt window before starting; it is not a guarantee of completed service.</p>
+        <details class="intake-branch" id="estimator">
+          <summary>Get a process-serving estimate</summary>
+          <form class="calculator" id="quick-calculator" action="request.html#request" method="get">
+            <input type="hidden" name="type" value="process" />
+            <input type="hidden" name="estimate" value="1" />
+            <div class="form-grid">
+              <label
+                >Service speed<select id="calc-speed" name="speed" required>
+                  <option value="">Select service speed</option>
+                  <option value="0">Standard first attempt — $68</option>
+                  <option value="35">Rush first attempt within 24 hours — $103</option>
+                  <option value="50">Urgent first attempt within 2–6 hours — $118</option>
+                </select></label
+              ><label
+                >Service area<select id="calc-area" name="area" required>
+                  <option value="">Select service area</option>
+                </select></label
+              ><label
+                >Round-trip distance (km)<input
+                  id="calc-distance" name="distance"
+                  type="number"
+                  min="0" step="any" /></label
+              ><label
+                >Recipients at same address<input
+                  id="calc-recipients" name="recipients"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="1" /></label
+              ><label
+                >Additional attempts<input
+                  id="calc-attempts" name="attempts"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="0" /></label
+              ><label
+                >B&amp;W pages<input
+                  id="calc-bw" name="bw"
+                  type="number"
+                  min="0"
+                  value="0" /></label
+              ><label
+                >Colour pages<input
+                  id="calc-colour" name="colour"
+                  type="number"
+                  min="0"
+                  value="0"
+              /></label>
+            </div>
+            <label
+              >Proof of service<select id="calc-proof" name="proof">
+                <option value="">No proof selected</option>
+                <option value="aos">AOS or COS — successful service (+$35)</option>
+                <option value="aoa">AOA — attempted service (+$45)</option>
+              </select></label
+            ><label class="check"
+              ><input id="calc-postage" name="postage" value="yes" type="checkbox" /> Add estimated Canada
+              Post mailing (+$5.61)</label
+            >
+            <p id="calc-estimate-prompt" class="fineprint" aria-live="polite">Choose a speed or service area to start your estimate.</p>
+            <div class="checkout" id="calc-estimate-result" hidden aria-live="polite">
+              <div id="calc-lines"></div>
+              <div class="grand"><span id="calc-total-label">Estimated total</span><strong id="calc-total"></strong></div>
+            </div>
+            <p class="fineprint" id="calc-travel-note" hidden><strong>Mileage not included yet.</strong> Enter the round-trip distance from the service hub if you know it, or we’ll confirm it with your quote.</p>
+            <p class="fineprint">
+              <strong>Estimate only.</strong> We’ll confirm your final price
+              once we verify the service address. Kelowna uses a 10 km local allowance until the address is confirmed.
+            </p>
+            <button class="button primary full" type="submit">Use this estimate to request service</button>
+          </form>
+        </details>
+      </section>
+      <section class="content pricing-section" id="other-service-pricing" aria-labelledby="other-service-pricing-title">
+        <h2 id="other-service-pricing-title">Other services</h2>
+        <p>These services are quoted separately. Tell us what you need and when you need it. We’ll confirm the scope, availability, and price before starting. Select a service below to request a quote.</p>
+        <table class="price-table">
+          <thead><tr><th scope="col">Service</th><th scope="col">Pricing</th></tr></thead>
+          <tbody>
+            <tr><td><a href="request.html?type=admin&amp;service=Affidavit%20drafting%20and%20exhibit%20preparation#request">Affidavit drafting and exhibit preparation</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=admin&amp;service=File%20tracking%20and%20process-serving%20administration#request">File tracking and process-serving administration</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=admin&amp;service=Application%20record%20preparation#request">Application record preparation</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=admin&amp;service=Self-represented%20litigant%20administrative%20support#request">Self-represented litigant administrative support</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=admin&amp;service=General%20virtual%20administrative%20support#request">General virtual administrative support</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=filing&amp;service=Courthouse%20filing%20and%20registry%20runs#request">Courthouse filing and registry runs</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=courier&amp;service=Legal%20and%20real-estate%20courier#request">Legal and real-estate courier</a></td><td>By quote</td></tr>
+            <tr><td><a href="request.html?type=admin&amp;service=PDF%2C%20exhibit%20and%20trial-binder%20organization#request">PDF, exhibit and trial-binder organization</a></td><td>By quote</td></tr>
+          </tbody>
+        </table>
+        <p class="fineprint">Standard proof-of-service fees are listed under Process serving. Custom affidavit or exhibit work is quoted separately.</p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="index.html"><span class="mark">RS</span><span><strong>RapidServe</strong></span></a>
+      <p>Customer service &amp; administration<br>BC, Canada</p>
+      <p>We provide service support, not legal advice.</p>
+      <a class="footer-contact-button" href="/contact.html#contact-message-card">Message online</a>
+    <div class="footer-contact-icons" aria-label="Contact RapidServe">
+      <p class="footer-phone-number">+1 (236) 665-1088</p>
+      <a href="tel:+12366651088" aria-label="Call RapidServe" title="Call RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.5 3 3.9 5.4 6.9 6.9l2.3-2.3c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11 21 3 13 3 3c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg><span>Call</span></a>
+      <a href="sms:+12366651088" aria-label="Text RapidServe" title="Text RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm0-3h12v2H6zm0 6h8v2H6z"/></svg><span>Text</span></a>
+      <a href="mailto:service@rapidservegroup.ca" aria-label="Email RapidServe" title="Email RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4zm2 2v1l8 5 8-5V6H4zm16 12V9.4l-8 5-8-5V18h16z"/></svg><span>Email</span></a>
+      <button class="footer-copy-phone" type="button" data-copy-phone data-phone-status="footer-phone-status" aria-describedby="footer-phone-status" hidden>Copy number</button>
+      <p id="footer-phone-status" class="footer-phone-status" role="status"></p>
+    </div>
+    </footer>
+    <script src="site.js?v=34"></script>
+  </body>
+</html>

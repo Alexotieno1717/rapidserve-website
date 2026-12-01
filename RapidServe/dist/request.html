@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Process serving in Castlegar, Kelowna, Vernon, 100 Mile House and surrounding communities, plus remote legal and business administration."
+    />
+    <title>Request Service | RapidServe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site-pages.css?v=37" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html"
+        ><span class="mark">RS</span
+        ><span
+          ><strong>RAPIDSERVE</strong
+          ></span
+        ></a
+      ><button class="menu" aria-expanded="false">Menu</button>
+      <nav class="site-nav"><a href="index.html#about">About</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="coverage.html">Coverage</a><a href="faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="#request">Request service</a></nav>
+    </header>
+    <main id="main">
+      <section class="section" id="request">
+        <div class="section-heading">
+          <h1>Request service</h1>
+          <p>Choose a service and send us the details. We’ll confirm availability and the final price before we start.</p>
+          <p><a href="pricing.html#estimator">Estimate your process-serving cost</a> · <a href="coverage.html">Check service coverage</a> · <a href="/contact.html#contact-message-card">Ask us a question</a></p>
+        </div>
+        <form id="request-form" class="request-form" method="post" action="/api/request" enctype="multipart/form-data">
+          <fieldset class="intake-branch" id="request-common">
+            <legend>Step 1 of 2: Your details</legend>
+            <p>Tell us who is requesting the service.</p>
+            <label>Who is requesting service? <span class="required" aria-hidden="true">*</span>
+              <select name="clientType" id="request-client-type" required>
+                <option value="">Select one</option>
+                <option value="Individual">Individual</option>
+                <option value="Organization">Organization, firm or business</option>
+              </select>
+            </label>
+            <div class="form-grid">
+              <label id="request-company-row" hidden>Organization, firm or business name <span class="required" aria-hidden="true">*</span>
+                <input name="company" autocomplete="organization" maxlength="200" disabled />
+              </label>
+              <label>Name <span class="required" aria-hidden="true">*</span> <input name="clientName" autocomplete="name" maxlength="200" pattern=".*\S.*" required /></label>
+              <label>Email <span class="required" aria-hidden="true">*</span> <input type="email" name="email" autocomplete="email" required /></label>
+              <label>Phone <span class="required" aria-hidden="true">*</span> <input type="tel" name="phone" autocomplete="tel" maxlength="40" pattern=".*\S.*" required /></label>
+            </div>
+            <label>Mailing address (optional)
+              <textarea name="clientAddress" rows="2" maxlength="500" placeholder="Street or PO box, city, province and postal code"></textarea>
+            </label>
+          </fieldset>
+          <fieldset class="intake-branch request-service-part">
+            <legend>Step 2 of 2: Service details</legend>
+            <label>Service needed <span class="required" aria-hidden="true">*</span>
+              <select name="requestType" id="request-type" required>
+                <option value="">Choose a service</option>
+                <option value="process">Process serving</option>
+                <option value="filing">Court filing or registry run</option>
+                <option value="courier">Document pickup or delivery</option>
+                <option value="admin">Administrative or document support</option>
+              </select>
+            </label>
+            <fieldset class="intake-branch" id="process-fields" hidden disabled>
+              <legend>Who do you want us to serve?</legend>
+              <div class="form-grid">
+                <label>Name or business name <span class="required" aria-hidden="true">*</span> <input name="recipientLast" required /></label>
+                <label>Address for service <span class="required" aria-hidden="true">*</span>
+                  <textarea name="serviceAddress" rows="2" maxlength="500" placeholder="Street, unit or suite, city, and postal code if known" required></textarea>
+                </label>
+                <label>Requested speed <span class="required" aria-hidden="true">*</span> <select name="speed" required>
+                  <option value="">Choose a speed</option>
+                  <option value="standard">Standard</option>
+                  <option value="rush">Rush — within 24 hours</option>
+                  <option value="urgent">Urgent — within 2–6 hours</option>
+                </select></label>
+                <label>What needs to be served? <span class="required" aria-hidden="true">*</span> <input name="documentDescription" required /></label>
+              </div>
+              <label>Special instructions (optional)
+                <textarea name="instructions" rows="3" placeholder="For example: a description of the person, where or when to find them, access instructions, or any deadline."></textarea>
+              </label>
+              <fieldset id="attached-estimate" hidden disabled>
+                <input type="hidden" name="area" />
+                <input type="hidden" name="distance" />
+                <input type="hidden" name="recipients" value="1" />
+                <input type="hidden" name="attempts" value="0" />
+                <input type="hidden" name="bw" value="0" />
+                <input type="hidden" name="colour" value="0" />
+                <input type="hidden" name="proof" />
+                <input type="hidden" name="postage" />
+                <input type="hidden" name="estimatedSubtotal" />
+                <input type="hidden" name="estimatedTotal" />
+                <input type="hidden" name="estimateLines" />
+              </fieldset>
+            </fieldset>
+            <fieldset class="intake-branch" id="other-service-fields" hidden disabled>
+              <legend>About your request</legend>
+              <label>What do you need us to do? <span class="required" aria-hidden="true">*</span> <textarea name="instructions" id="other-service-details" rows="4" placeholder="Include any deadline or other details we should know." required></textarea></label>
+              <label id="other-location-row">Courthouse or registry <span class="required" aria-hidden="true">*</span> <input name="city" id="other-location" required /></label>
+              <fieldset id="courier-addresses" class="courier-addresses" hidden disabled>
+                <legend>Courier addresses</legend>
+                <div class="form-grid">
+                  <label>Pickup address <span class="required" aria-hidden="true">*</span>
+                    <textarea name="pickupAddress" rows="2" maxlength="500" placeholder="Street, unit or suite, and city" required></textarea>
+                  </label>
+                  <label>Delivery address <span class="required" aria-hidden="true">*</span>
+                    <textarea name="deliveryAddress" rows="2" maxlength="500" placeholder="Street, unit or suite, and city" required></textarea>
+                  </label>
+                </div>
+              </fieldset>
+            </fieldset>
+            <fieldset class="intake-branch" id="request-documents" hidden disabled>
+              <legend>Supporting documents</legend>
+              <label class="dropzone">
+                <input id="documents" name="documents" type="file" multiple
+                  aria-label="Choose documents (optional)" aria-describedby="documents-help"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.tif,.tiff" />
+                <strong>Choose documents (optional)</strong>
+                <span>Tap to select or drag and drop files here</span>
+                <small id="documents-help">PDF, Word, JPEG, PNG or TIFF · Up to 10 files · 15 MB per file · 25 MB total</small>
+              </label>
+              <ul class="file-list" aria-live="polite"></ul>
+              <p class="fineprint">Uploads go to a private inbox reviewed by authorized RapidServe staff. We share documents only as needed to handle the request. <a href="/contact.html#contact-message-card">Ask us about file access or retention</a> before uploading if you have questions.</p>
+            </fieldset>
+          </fieldset>
+          <noscript><p>Enable JavaScript to use this request form, or email <a href="mailto:service@rapidservegroup.ca">service@rapidservegroup.ca</a>.</p></noscript>
+          <div class="submit-row" id="request-submit-row" hidden>
+            <button class="button primary" type="submit" id="submit-request" disabled>Submit request securely</button>
+          </div>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+        <section class="success-panel" id="success-panel" hidden>
+          <p class="eyebrow">Request received</p>
+          <h2>Your request was received.</h2>
+          <p id="success-message"></p>
+          <a class="button primary" href="index.html">Return home</a>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="index.html"
+        ><span class="mark">RS</span
+        ><span
+          ><strong>RAPIDSERVE</strong
+          ></span
+        ></a
+      >
+      <p>
+        <strong>Customer service &amp; administration</strong><br />BC, Canada
+      </p>
+      <p>
+        We provide service support, not legal advice or private-investigation
+        services.
+      </p>
+      
+      <a class="footer-contact-button" href="/contact.html#contact-message-card">Message online</a>
+    <div class="footer-contact-icons" aria-label="Contact RapidServe">
+      <p class="footer-phone-number">+1 (236) 665-1088</p>
+      <a href="tel:+12366651088" aria-label="Call RapidServe" title="Call RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.5 3 3.9 5.4 6.9 6.9l2.3-2.3c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11 21 3 13 3 3c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg><span>Call</span></a>
+      <a href="sms:+12366651088" aria-label="Text RapidServe" title="Text RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm0-3h12v2H6zm0 6h8v2H6z"/></svg><span>Text</span></a>
+      <a href="mailto:service@rapidservegroup.ca" aria-label="Email RapidServe" title="Email RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4zm2 2v1l8 5 8-5V6H4zm16 12V9.4l-8 5-8-5V18h16z"/></svg><span>Email</span></a>
+      <button class="footer-copy-phone" type="button" data-copy-phone data-phone-status="footer-phone-status" aria-describedby="footer-phone-status" hidden>Copy number</button>
+      <p id="footer-phone-status" class="footer-phone-status" role="status"></p>
+    </div>
+    </footer>
+    <script src="site.js?v=34"></script>
+  </body>
+</html>

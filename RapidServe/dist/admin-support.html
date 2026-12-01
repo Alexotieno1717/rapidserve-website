@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Request remote legal and process-serving administrative support from RapidServe."
+    />
+    <title>Administrative Support | RapidServe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Newsreader:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site-pages.css?v=37" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><span class="mark">RS</span
+        ><span
+          ><strong>RAPIDSERVE</strong
+          ></span
+        ></a
+      ><button class="menu" aria-expanded="false">Menu</button>
+      <nav class="site-nav"><a href="index.html#about">About</a><a href="services.html" aria-current="page">Services</a><a href="pricing.html">Pricing</a><a href="coverage.html">Coverage</a><a href="faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="request.html#request">Request service</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow light">Administrative support</p>
+        <h1>Keep the back office moving.</h1>
+        <p>
+          Remote administrative help for law firms, process-serving companies,
+          small businesses, nonprofits, churches, contractors and independent
+          professionals. This enquiry is separate from the process-serving
+          request form.
+        </p>
+      </section>
+      <section class="content">
+        <div class="section-heading">
+          <p class="eyebrow">Start an enquiry</p>
+          <h2>Tell us what needs attention.</h2>
+          <p>
+            Complete the short form below. It is submitted directly to the
+            private RapidServe request inbox—no email app or process-serving
+            quote form is involved.
+          </p>
+        </div>
+        <form id="admin-contact-form" class="request-form" method="post" action="/api/admin-inquiry" novalidate>
+          <input
+            class="honeypot"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <div class="form-section">
+            <h3>1. Your information</h3>
+            <label
+              >You are a <span class="required">Required</span
+              ><select name="clientType" required>
+                <option value="">Select one</option>
+                <option>Law firm</option>
+                <option>Process-serving company</option>
+                <option>Independent practitioner</option>
+                <option>Business or organization</option>
+                <option>Individual</option>
+              </select></label
+            >
+            <label>Firm, company or organization<input name="company" /></label>
+            <div class="form-grid">
+              <label
+                >First name <span class="required">Required</span
+                ><input name="firstName" required /></label
+              ><label
+                >Last name <span class="required">Required</span
+                ><input name="lastName" required /></label
+              ><label
+                >Email <span class="required">Required</span
+                ><input type="email" name="email" required /></label
+              ><label>Phone<input type="tel" name="phone" /></label>
+            </div>
+          </div>
+          <div class="form-section">
+            <h3>2. Support needed</h3>
+            <div class="choice-grid">
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Job intake and file creation"
+                /><span
+                  ><strong>Job intake &amp; file creation</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Process-serving job updates"
+                /><span
+                  ><strong>Job updates &amp; tracking</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Affidavit drafting and exhibit preparation"
+                /><span
+                  ><strong>Affidavit drafting and exhibit preparation</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Application record preparation"
+                /><span
+                  ><strong>Application record preparation</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Self-represented litigant administrative support"
+                /><span><strong>Self-represented litigant administrative support</strong></span></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Deadline and calendar tracking"
+                /><span><strong>Deadline tracking</strong></span></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Client and agent follow-up"
+                /><span
+                  ><strong>Client &amp; agent follow-up</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="General virtual administrative support"
+                /><span
+                  ><strong>General virtual administrative support</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Courier and registry support"
+                /><span
+                  ><strong>Courthouse filing &amp; registry runs</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Legal and real-estate courier"
+                /><span><strong>Legal &amp; real-estate courier</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="PDF, exhibit and trial-binder organization"
+                /><span
+                  ><strong>PDF, exhibit &amp; trial-binder organization</strong></span
+                ></label
+              >
+              <label class="choice"
+                ><input
+                  type="checkbox"
+                  name="support"
+                  value="Other administrative support"
+                /><span><strong>Other support</strong></span></label
+              >
+            </div>
+            <label
+              >Preferred start or deadline<input type="date" name="timeline"
+            /></label>
+            <label
+              >Details <span class="required">Required</span
+              ><textarea
+                name="details"
+                rows="6"
+                required
+                placeholder="Describe the task, approximate volume, software used and timing."
+              ></textarea>
+            </label>
+          </div>
+          <div class="submit-row">
+            <button
+              class="button primary"
+              id="submit-admin-inquiry"
+              type="submit"
+            >
+              Submit administrative enquiry
+            </button>
+            <p>
+              This sends the enquiry directly to RapidServe’s private request
+              inbox.
+            </p>
+          </div>
+          <p id="admin-form-status" class="form-status" role="status"></p>
+        </form>
+        <section id="admin-success-panel" class="success-panel" hidden>
+          <p class="eyebrow">Enquiry received</p>
+          <h2>Thank you. Your request is in the RapidServe inbox.</h2>
+          <p id="admin-success-message"></p>
+          <a class="button secondary" href="services.html"
+            >Return to services</a
+          >
+        </section>
+      </section>
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="index.html"
+        ><span class="mark">RS</span><span><strong>RapidServe</strong></span></a
+      >
+      <p>
+        Customer service &amp; administration<br />BC, Canada
+      </p>
+      <p>We provide service support, not legal advice.</p>
+      <a class="footer-contact-button" href="/contact.html#contact-message-card">Message online</a>
+    <div class="footer-contact-icons" aria-label="Contact RapidServe">
+      <p class="footer-phone-number">+1 (236) 665-1088</p>
+      <a href="tel:+12366651088" aria-label="Call RapidServe" title="Call RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.5 3 3.9 5.4 6.9 6.9l2.3-2.3c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11 21 3 13 3 3c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"/></svg><span>Call</span></a>
+      <a href="sms:+12366651088" aria-label="Text RapidServe" title="Text RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6zm0-3h12v2H6zm0 6h8v2H6z"/></svg><span>Text</span></a>
+      <a href="mailto:service@rapidservegroup.ca" aria-label="Email RapidServe" title="Email RapidServe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4zm2 2v1l8 5 8-5V6H4zm16 12V9.4l-8 5-8-5V18h16z"/></svg><span>Email</span></a>
+      <button class="footer-copy-phone" type="button" data-copy-phone data-phone-status="footer-phone-status" aria-describedby="footer-phone-status" hidden>Copy number</button>
+      <p id="footer-phone-status" class="footer-phone-status" role="status"></p>
+    </div>
+    </footer>
+    <script src="site.js?v=34"></script>
+  </body>
+</html>
